@@ -15,6 +15,45 @@ Keep it simple. No authentication, no admin panel, no complicated permissions.
 
 ---
 
+## 0. Fork the repository
+
+- [ ] Open the repository on GitHub
+- [ ] Click **Fork**
+- [ ] Select your GitHub account
+- [ ] Keep the repository name or choose a new one
+- [ ] Click **Create fork**
+- [ ] Clone your fork:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/REPOSITORY_NAME.git
+cd REPOSITORY_NAME
+```
+
+- [ ] Add the original repository as `upstream`:
+
+```bash
+git remote add upstream https://github.com/ORIGINAL_OWNER/REPOSITORY_NAME.git
+git remote -v
+```
+
+- [ ] Create a work branch:
+
+```bash
+git switch -c feature/feature-request-system
+```
+
+- [ ] Push changes to your fork:
+
+```bash
+git add .
+git commit -m "Build feature request system"
+git push -u origin feature/feature-request-system
+```
+
+- [ ] Open GitHub and create a pull request from your fork
+
+---
+
 ## 1. Create the Next.js app
 
 - [ ] Create a Next.js project
