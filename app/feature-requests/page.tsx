@@ -1,6 +1,15 @@
 import { prisma } from "@/lib/prisma";
+import { authOptions } from "@/auth";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+
 
 export default async function FeatureRequestsPage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session) {
+    redirect("/login");
+  }
   const featureRequests = await prisma.featureRequest.findMany({
     orderBy: {
       createdAt: "desc",

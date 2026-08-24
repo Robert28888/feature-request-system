@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
+
 
 export async function POST(request: Request) {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user?.email) {
+    return NextResponse.json(
+      { error: "You must be logged in." },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
 
@@ -15,10 +27,24 @@ export async function POST(request: Request) {
       );
     }
 
+    const user = await prisma.user.findUnique({
+      where: {
+        email: session.user.email,
+      },
+    });
+
+    if (!user) {
+      return NextResponse.json(
+        { error: "User not found." },
+        { status: 401 }
+      );
+    }
+
     const savedRequest = await prisma.featureRequest.create({
       data: {
         request: featureRequest,
         reason,
+        userId: user.id,
       },
     });
 
@@ -38,6 +64,7 @@ export async function POST(request: Request) {
     );
   }
 }
+
 export async function GET() {
   try {
     const featureRequests = await prisma.featureRequest.findMany({
