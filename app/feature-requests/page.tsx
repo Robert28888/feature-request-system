@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { authOptions } from "@/auth";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-
+import LogoutButton from "../components/LogoutButton";
 
 export default async function FeatureRequestsPage() {
   const session = await getServerSession(authOptions);
@@ -15,14 +15,13 @@ export default async function FeatureRequestsPage() {
       createdAt: "desc",
     },
   });
-
+  
   return (
     <main className="min-h-screen px-6 py-12">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold text-white">
           Feature Requests
         </h1>
-
         <div className="mt-8 space-y-6">
           {featureRequests.map((featureRequest) => (
             <article
@@ -56,6 +55,7 @@ export default async function FeatureRequestsPage() {
           ))}
         </div>
       </div>
+      <LogoutButton />
     </main>
   );
 }

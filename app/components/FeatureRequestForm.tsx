@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
+
 export default function FeatureRequestForm() {
   const [what, setWhat] = useState("");
   const [why, setWhy] = useState("");
@@ -99,7 +100,7 @@ export default function FeatureRequestForm() {
         >
           {isSubmitting ? "Submitting..." : "Submit Request"}
         </button>
-
+        
         {message && (
           <p className="mt-4 text-green-600">
             {message}
@@ -119,6 +120,7 @@ export default function FeatureRequestForm() {
       >
         Feature requests
       </a>
+      
     </>
   );
 }

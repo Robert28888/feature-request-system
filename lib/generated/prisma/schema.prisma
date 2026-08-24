@@ -1,3 +1,8 @@
+enum Role {
+  USER
+  ADMIN
+}
+
 generator client {
   provider = "prisma-client-js"
   output   = "../lib/generated/prisma"
@@ -13,6 +18,7 @@ model User {
   email           String?          @unique
   password        String?
   image           String?
+  role            Role             @default(USER)
   featureRequests FeatureRequest[]
 
   accounts Account[]

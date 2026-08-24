@@ -65,17 +65,18 @@ export default function LoginPage() {
           Login
         </button>
       </form>
+        <p className="mt-6 text-center text-gray-400">
+        Don't have an account?{" "}
+      <a
+      href="/register"
+      className="text-blue-400 hover:text-blue-300"
+      >
+        Register
+      </a>
+</p>
     </main>
   );
 
-  <p className="mt-6 text-center text-gray-400">
-  Don't have an account?{" "}
-  <a
-    href="/register"
-    className="text-blue-400 hover:text-blue-300"
-  >
-    Register
-  </a>
-</p>
+  
 
 }
