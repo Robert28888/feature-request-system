@@ -3,6 +3,8 @@ import { authOptions } from "@/auth";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import LogoutButton from "../components/LogoutButton";
+import VoteButton from "./VoteButton";
+import CommentsList from "./CommentsList";
 
 export default async function FeatureRequestsPage() {
   const session = await getServerSession(authOptions);
@@ -10,9 +12,41 @@ export default async function FeatureRequestsPage() {
   if (!session) {
     redirect("/login");
   }
+
+  const userId = session.user.id;
+
   const featureRequests = await prisma.featureRequest.findMany({
     orderBy: {
       createdAt: "desc",
+    },
+      include: {
+        _count: {
+          select: {
+            votes: true,
+            comments: true,
+          },
+        },
+        votes: {
+          where: {
+            userId,
+        },
+        select: {
+          userId: true,
+        },
+      },
+      comments: {
+        orderBy: {
+          createdAt: "asc",
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+        },
+      },
     },
   });
   
@@ -50,7 +84,22 @@ export default async function FeatureRequestsPage() {
                   year: "numeric",
                 })}
               </p>
-
+              <div className="mt-4 flex items-center justify-between">
+        
+              <VoteButton
+                requestId={featureRequest.id}
+                initialVotes={featureRequest._count.votes}
+                initialVoted={featureRequest.votes.length > 0}
+              />
+            </div>
+            <div className="mt-6 border-t border-gray-700 pt-6">
+                <CommentsList
+                  requestId={featureRequest.id}
+                  comments={featureRequest.comments}
+                  currentUserId={session.user.id}
+                  isAdmin={session.user.role === "ADMIN"}
+                />
+            </div>
             </article>
           ))}
         </div>

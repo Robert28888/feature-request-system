@@ -20,6 +20,13 @@ export default async function AdminPage() {
     orderBy: {
       createdAt: "desc",
     },
+     include: {
+      _count: {
+        select: {
+          votes: true,
+        },
+      },
+    },
   });
 
   return (
@@ -51,7 +58,7 @@ export default async function AdminPage() {
                 </h2>
 
                 <span className="rounded bg-blue-600 px-3 py-1 text-sm text-white">
-                  #{featureRequest.id}
+                  {featureRequest.id}
                 </span>
               </div>
 
@@ -83,6 +90,11 @@ export default async function AdminPage() {
                   year: "numeric",
                 })}
               </p>
+              <p className="mt-4 text-sm text-gray-400">
+                  👍 {featureRequest._count.votes}{" "}
+                  {featureRequest._count.votes === 1 ? "vote" : "votes"}
+                </p>
+
                 <div className="mt-6 flex justify-end">
                   <DeleteRequestButton id={featureRequest.id} />
                 </div>

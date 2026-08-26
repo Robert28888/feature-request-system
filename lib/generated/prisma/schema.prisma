@@ -23,16 +23,19 @@ model User {
 
   accounts Account[]
   sessions Session[]
+  votes    Vote[]
+  comments Comment[]
 }
 
 model FeatureRequest {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   request   String
   reason    String
-  createdAt DateTime @default(now())
-
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  votes     Vote[]
+  comments  Comment[]
 
   @@map("feature_requests")
 }
@@ -71,4 +74,31 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  requestId Int
+  createdAt DateTime @default(now())
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  request FeatureRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, requestId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+
+  userId    String
+  requestId Int
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  request FeatureRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@index([userId])
 }
